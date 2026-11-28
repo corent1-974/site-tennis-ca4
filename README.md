@@ -22,9 +22,12 @@ Projet de Corentin Bernier & Tom Agnan.
 - `service-explication.mp4` (page Service) : vidéo commentée par Corentin (2 min 23, 6,6 Mo), avec arrêts sur
   image et ralentis calés sur la voix. Sous-titres dans `service-explication.vtt` (désactivés par défaut,
   activables dans le lecteur).
-- `gestes.mp4` (accueil : un service puis un smash) et `smash.mp4` (page Smash) :
-  montées à partir de nos vidéos, coupées, ralenti ×2,5 sur la frappe, sans son, H.264 (environ 0,5 à 0,7 Mo
-  chacune). Une image d'affiche `*-poster.jpg` s'affiche avant la lecture.
+- `smash-explication.mp4` (page Smash) : vidéo commentée par Tom (1 min 43, 7,3 Mo, portrait 720×960) :
+  comment on arrive au smash, puis les pieds, le bras libre et le point de contact, avec ralentis et arrêts sur
+  image. Sous-titres incrustés dans l'image, filtre pour corriger les plans à contre-jour.
+- `gestes.mp4` (accueil : un service puis un smash) : montée à partir de nos vidéos, coupée, ralenti ×2,5 sur
+  la frappe, sans son, H.264. Une image d'affiche `*-poster.jpg` s'affiche avant la lecture de chaque vidéo.
+  (`smash.mp4` est l'ancienne vidéo du smash, sans son, qui n'est plus utilisée.)
 - `service-1-position.jpg` … `service-4-accompagnement.jpg` et `smash-1-placement.jpg` … `smash-4-transfert.jpg` :
   images fixes des étapes. Celles du service servent aussi au mini-jeu « remets les étapes dans l'ordre ».
   `service-carte.jpg` et `smash-carte.jpg` : cartes de l'accueil.

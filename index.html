@@ -323,19 +323,19 @@ main:focus{outline:none}
 
   <h2><span class="num">01</span>Regarde le geste</h2>
   <figure class="media">
-    <video class="portrait" controls muted loop playsinline preload="metadata" width="540" height="720" poster="media/smash-poster.jpg" aria-label="Smash complet à vitesse normale, puis l'armé et la frappe au ralenti">
-      <source src="media/smash.mp4" type="video/mp4">
-      Ton navigateur ne peut pas lire cette vidéo. <a href="media/smash.mp4">Télécharger la vidéo (MP4)</a>.
+    <video class="portrait" controls playsinline preload="metadata" width="720" height="960" poster="media/smash-explication-poster.jpg" aria-label="Vidéo commentée par Tom Agnan : comment on arrive au smash, puis les pieds, le bras libre et le point de contact">
+      <source src="media/smash-explication.mp4" type="video/mp4">
+      Ton navigateur ne peut pas lire cette vidéo. <a href="media/smash-explication.mp4">Télécharger la vidéo (MP4)</a>.
     </video>
-    <figcaption>Le smash en entier à vitesse normale (le joueur se place sous la balle, frappe, puis avance vers le filet), puis l'armé et la frappe repassés au ralenti. Vidéo sans son.</figcaption>
+    <figcaption>Vidéo commentée par Tom (1 min 43, sous-titrée). D'abord comment on arrive au smash : on met l'adversaire en difficulté, il renvoie une balle haute, on monte au filet. Puis les trois clés du geste, avec ralentis et arrêts sur image : les pieds, le bras libre et le point de contact.</figcaption>
   </figure>
 
   <h2><span class="num">02</span>Décompose le geste</h2>
   <div class="grid4 etapes">
-    <div class="step"><img src="media/smash-1-placement.jpg" width="360" height="480" alt="Placement : le joueur se place sous la balle, de profil, le bras libre déjà levé vers elle" loading="lazy"><span class="n">1</span><h3>Placement</h3><p>Je me mets de profil et je m'ajuste à petits pas pour me placer sous la balle.</p></div>
-    <div class="step"><img src="media/smash-2-arme.jpg" width="360" height="480" alt="Armé : bras libre tendu qui pointe la balle, raquette armée derrière la tête, jambes fléchies" loading="lazy"><span class="n">2</span><h3>Armé</h3><p>Bras libre pointé vers la balle, raquette armée derrière la tête.</p></div>
-    <div class="step"><img src="media/smash-3-frappe.jpg" width="360" height="480" alt="Frappe : le joueur saute et frappe la balle haut et devant lui, bras de frappe tendu" loading="lazy"><span class="n">3</span><h3>Frappe</h3><p>Contact haut, bras tendu, légèrement devant le corps.</p></div>
-    <div class="step"><img src="media/smash-4-transfert.jpg" width="360" height="480" alt="Transfert : la raquette termine vers le bas de l'autre côté du corps, le joueur retombe vers l'avant" loading="lazy"><span class="n">4</span><h3>Transfert</h3><p>Le poids du corps accompagne la balle vers l'avant et le bas.</p></div>
+    <div class="step"><img src="media/smash-1-placement.jpg" width="360" height="480" alt="Placement : le joueur se place sous la balle, de profil, le bras libre levé vers elle. Annotations : de profil sous la balle, petits pas pour se placer" loading="lazy"><span class="n">1</span><h3>Placement</h3><p>Je me mets de profil et je m'ajuste à petits pas pour me placer sous la balle.</p></div>
+    <div class="step"><img src="media/smash-2-arme.jpg" width="360" height="480" alt="Armé : bras libre tendu qui pointe la balle, raquette armée derrière la tête, jambes fléchies. Annotations : bras libre pointé vers la balle, raquette armée derrière la tête" loading="lazy"><span class="n">2</span><h3>Armé</h3><p>Bras libre pointé vers la balle, raquette armée derrière la tête.</p></div>
+    <div class="step"><img src="media/smash-3-frappe.jpg" width="360" height="480" alt="Frappe : instant du contact, la balle dans le tamis tout en haut, bras de frappe tendu, joueur en suspension. Annotations : contact tout en haut, bras tendu" loading="lazy"><span class="n">3</span><h3>Frappe</h3><p>Contact haut, bras tendu, légèrement devant le corps.</p></div>
+    <div class="step"><img src="media/smash-4-transfert.jpg" width="360" height="480" alt="Transfert : la raquette termine vers le bas de l'autre côté du corps, le joueur retombe vers l'avant. Annotations : raquette de l'autre côté, le corps suit vers l'avant" loading="lazy"><span class="n">4</span><h3>Transfert</h3><p>Le poids du corps accompagne la balle vers l'avant et le bas.</p></div>
   </div>
 
   <h2><span class="num">03</span>Critères de réussite</h2>
@@ -452,6 +452,7 @@ main:focus{outline:none}
     <li><strong>Tri des vidéos</strong> : nous avons trié nous-mêmes les vidéos et gardé uniquement les meilleures prises.</li>
     <li><strong>Montage</strong> : réalisé avec Claude (assistant d'intelligence artificielle d'Anthropic), qui pilote le logiciel libre FFmpeg. Nous avons choisi les passages, demandé les coupes, les ralentis, les arrêts sur image et les titres, puis vérifié et fait corriger le résultat (par exemple : arrêts sur image recalés au moment exact du contact balle-raquette).</li>
     <li><strong>Voix off</strong> : texte (« spitch ») construit à partir de nos critères de réussite, puis lu et enregistré par chacun pour sa page. Les prises ratées ont été repérées grâce à une transcription automatique (Whisper, sur l'ordinateur), puis retirées.</li>
+    <li><strong>Sous-titres</strong> : vidéo du service sous-titrée (activables dans le lecteur), vidéo du smash avec sous-titres incrustés. Sur la vidéo du smash, un filtre corrige aussi les plans filmés à contre-jour.</li>
     <li><strong>Images annotées</strong> : flèches et repères ajoutés sur les images des étapes avec FFmpeg.</li>
     <li><strong>Site</strong> : codé en HTML, CSS et JavaScript avec l'aide de Claude, hébergé sur GitHub Pages. Les mini-jeux sont codés directement dans le site (équivalent de LearningApps), sans compte ni service extérieur.</li>
   </ul>
