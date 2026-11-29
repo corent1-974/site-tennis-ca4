@@ -384,7 +384,7 @@ main:focus{outline:none}
 
   <h2><span class="num">03</span>Le smash : efficace ou pas efficace ?</h2>
   <p class="jeu-auteur">Jeu réalisé par Tom Agnan</p>
-  <p class="consigne">Pour chaque situation, choisis si le smash est <strong>efficace</strong> ou <strong>pas efficace</strong>, puis clique sur <strong>Vérifier</strong>. Quand tu as tout bon, clique sur <strong>Nouvelles situations</strong> : 6 nouvelles situations sont tirées au sort parmi 18.</p>
+  <p class="consigne">Pour chaque situation, choisis si le smash est <strong>efficace</strong> ou <strong>pas efficace</strong>, puis clique sur <strong>Vérifier</strong>. Quand tu as tout bon, clique sur <strong>Nouvelles situations</strong> : 6 nouvelles situations sont tirées au sort parmi 24, dont certaines sont plus difficiles qu'elles n'en ont l'air.</p>
   <div class="sort" id="jeu-tri"></div>
   <div class="game-actions">
     <button class="btn" id="tri-verifier">Vérifier</button>
@@ -692,6 +692,12 @@ var ETAPES_SERVICE_EXPERT = [
 
 // Jeu 3 : smash, banque de situations (6 tirées au sort à chaque partie : 3 efficaces + 3 pas efficaces)
 var SITUATIONS_SMASH = [
+  { texte: 'Le smash est frappé sans forcer, mais placé dans le couloir, loin de l\'adversaire.', efficace: true, dessin: { vue:'dessus', joueur:[78,62], adversaire:[150,70], fleches:[[86,58,168,22,'#C2502F',1.8]], textes:[[150,24,'couloir']] },
+    pourquoi: 'Même sans puissance, une balle placée loin de l\'adversaire est très difficile à rattraper.' },
+  { texte: 'Juste avant la frappe, le bras libre redescend vers le ventre.', efficace: true, dessin: { libre:'poitrine', raquette:'haut', balle:[100,-10], fleches:[[116,50,108,70]] },
+    pourquoi: 'Le bras libre a servi à viser ; en redescendant, il fait tourner les épaules et donne de la vitesse à la raquette.' },
+  { texte: 'Le joueur monte au filet juste après avoir envoyé son adversaire dans un coin.', efficace: true, dessin: { vue:'dessus', joueur:[56,70], adversaire:[176,24], fleches:[[62,66,166,28,'#A9B44A',2],[60,78,88,78]] },
+    pourquoi: 'L\'adversaire est débordé : il risque de renvoyer une balle haute, c\'est le bon moment pour monter.' },
   { texte: 'Le bras libre pointe la balle pendant la préparation.', efficace: true, dessin: { libre:'haut', raquette:'arme', balle:[110,4] },
     pourquoi: 'Le bras libre aide à viser la balle et à garder l\'équilibre.' },
   { texte: 'Le joueur s\'ajuste à petits pas pour être juste sous la balle.', efficace: true, dessin: { jambes:'pas', libre:'haut', raquette:'arme', balle:[104,2] },
@@ -702,7 +708,7 @@ var SITUATIONS_SMASH = [
     pourquoi: 'Un smash bien placé est plus difficile à renvoyer qu\'un smash fort au centre.' },
   { texte: 'Dès que la balle monte, le joueur se tourne de profil.', efficace: true, dessin: { libre:'haut', raquette:'arme', balle:[124,14], fleches:[[150,52,132,22]] },
     pourquoi: 'Se mettre de profil tôt laisse le temps d\'armer correctement.' },
-  { texte: 'La balle est frappée haut, bras tendu, légèrement devant le corps.', efficace: true, dessin: { libre:'poitrine', raquette:'haut', balle:[100,-1] },
+  { texte: 'La balle est frappée haut, bras tendu, légèrement devant le corps.', efficace: true, dessin: { libre:'poitrine', raquette:'haut', balle:[100,-10] },
     pourquoi: 'Un contact haut et devant permet d\'envoyer la balle vers le bas.' },
   { texte: 'La raquette est armée derrière la tête avant que la balle redescende.', efficace: true, dessin: { libre:'haut', raquette:'arme', balle:[112,-2], fleches:[[124,0,124,14]] },
     pourquoi: 'Une préparation précoce évite de frapper en retard.' },
@@ -710,9 +716,15 @@ var SITUATIONS_SMASH = [
     pourquoi: 'Le rebond ralentit la balle : plus facile de bien se placer.' },
   { texte: 'Après son smash, le joueur se replace tout de suite, prêt à rejouer.', efficace: true, dessin: { vue:'dessus', joueur:[88,62], adversaire:[150,80], fleches:[[96,58,160,30],[82,64,50,66]], textes:[[50,56,'replacement']] },
     pourquoi: 'Si l\'adversaire renvoie la balle, on est prêt à conclure.' },
+  { texte: 'Le joueur monte au filet alors que son adversaire est bien placé au centre.', efficace: false, dessin: { vue:'dessus', joueur:[56,66], adversaire:[160,66], fleches:[[62,66,88,66],[152,72,40,110,'#A9B44A',2]] },
+    pourquoi: 'Un adversaire bien placé peut te passer sur le côté ou te lober : on monte seulement quand il est en difficulté.' },
+  { texte: 'Sur une balle haute, le joueur attend qu\'elle redescende à hauteur de sa tête pour frapper.', efficace: false, dessin: { libre:'haut', raquette:'arme', trajet:'M108 -14 L98 30', balle:[97,36] },
+    pourquoi: 'Attendre fait perdre la hauteur : on va chercher la balle tout en haut, bras tendu, pour l\'envoyer vers le bas.' },
+  { texte: 'Pour frapper plus fort, le joueur saute très haut sans s\'être placé sous la balle.', efficace: false, dessin: { saut:16, libre:'haut', raquette:'arme', balle:[140,-6] },
+    pourquoi: 'Le saut ne sert à rien si on est mal placé : on se place d\'abord sous la balle à petits pas.' },
   { texte: 'Le joueur reste de face au filet pour se préparer.', efficace: false, dessin: { face:true, x:100, balle:[118,4] },
     pourquoi: 'Il faut se mettre de profil pour pouvoir armer et frapper.' },
-  { texte: 'La balle est frappée derrière la tête.', efficace: false, dessin: { libre:'bas', raquette:'derriere', balle:[58,2] },
+  { texte: 'La balle est frappée derrière la tête.', efficace: false, dessin: { libre:'bas', raquette:'derriere', balle:[55,-11] },
     pourquoi: 'On frappe haut et devant soi pour envoyer la balle vers le bas.' },
   { texte: 'Le smash est envoyé très fort, directement sur l\'adversaire.', efficace: false, dessin: { vue:'dessus', joueur:[72,62], adversaire:[150,62], fleches:[[82,62,138,62,'#C2502F',5]] },
     pourquoi: 'On vise loin de l\'adversaire : le placement compte plus que la puissance.' },
@@ -722,11 +734,11 @@ var SITUATIONS_SMASH = [
     pourquoi: 'Il faut ajuster son placement avec de petits pas jusqu\'à la frappe.' },
   { texte: 'Le bras libre reste le long du corps.', efficace: false, dessin: { libre:'bas', raquette:'arme', balle:[110,4] },
     pourquoi: 'Sans le bras libre, on vise moins bien et on perd l\'équilibre.' },
-  { texte: 'Le joueur smashe une balle basse, sous le niveau de l\'épaule.', efficace: false, dessin: { libre:'bas', raquette:'bas', trajet:'M196 70 Q150 60 120 84', balle:[122,84] },
+  { texte: 'Le joueur smashe une balle basse, sous le niveau de l\'épaule.', efficace: false, dessin: { libre:'bas', raquette:'bas', trajet:'M196 70 Q164 62 136 86', balle:[134,86] },
     pourquoi: 'Une balle basse se joue en volée : le smash est fait pour les balles hautes.' },
   { texte: 'Au moment de frapper, le joueur regarde l\'adversaire au lieu de la balle.', efficace: false, dessin: { filet:140, adversaire:186, libre:'haut', raquette:'arme', balle:[104,0], regard:[180,80] },
     pourquoi: 'Les yeux restent sur la balle jusqu\'au contact, sinon on la frappe mal.' },
-  { texte: 'Le joueur frappe bras plié, la balle au niveau de son visage.', efficace: false, dessin: { libre:'bas', raquette:'plie', balle:[108,38] },
+  { texte: 'Le joueur frappe bras plié, la balle au niveau de son visage.', efficace: false, dessin: { libre:'bas', raquette:'plie', balle:[129,43] },
     pourquoi: 'Bras plié et contact trop bas : la balle part souvent dans le filet.' }
 ];
 
@@ -745,14 +757,19 @@ function dessin(o){
   function txt(x,y,t,anchor){ s.push('<text x="'+x+'" y="'+y+'" font-size="10" font-family="Inter,Arial,sans-serif" font-weight="600" fill="#5B6A62" text-anchor="'+(anchor||'middle')+'">'+t+'</text>'); }
   function fleche(x1,y1,x2,y2,c,w){ l(x1,y1,x2,y2,c||'#C2502F',w||2.5,' marker-end="url(#pointe)"'); }
   function balle(x,y){ s.push('<circle cx="'+x+'" cy="'+y+'" r="5" fill="#D9E85B" stroke="#8F9A2E" stroke-width="1.5"/>'); }
-  function raquette(hx,hy,cx,cy,rx,ry,rot){
-    l(hx,hy,cx,cy,RAQ,3);
-    s.push('<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+(rx||5)+'" ry="'+(ry||8)+'" fill="#EEF3EF" stroke="'+RAQ+'" stroke-width="2.5" transform="rotate('+(rot||0)+' '+cx+' '+cy+')"/>');
+  // raquette tenue au bout du manche : la main (hx,hy), le manche part vers (tx,ty), le tamis est au bout
+  function raquette(hx,hy,tx,ty){
+    var dx = tx - hx, dy = ty - hy, n = Math.sqrt(dx*dx + dy*dy) || 1; dx /= n; dy /= n;
+    var mx = hx + dx*13, my = hy + dy*13, cx = hx + dx*22, cy = hy + dy*22;
+    var ang = Math.atan2(dy, dx) * 180 / Math.PI - 90;
+    l(hx,hy,mx,my,RAQ,3);
+    s.push('<ellipse cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" rx="6" ry="9" fill="#EEF3EF" stroke="'+RAQ+'" stroke-width="2.5" transform="rotate('+ang.toFixed(0)+' '+cx.toFixed(1)+' '+cy.toFixed(1)+')"/>');
+    s.push('<circle cx="'+hx+'" cy="'+hy+'" r="2.6" fill="'+INK+'"/>');
   }
   if (o.vue === 'dessus') {
     s.push('<rect x="12" y="14" width="176" height="104" rx="4" fill="#E9F0EA" stroke="#B9C7BD" stroke-width="2"/>');
     l(100,10,100,122,GRIS,3); txt(100,8,'filet');
-    l(12,66,188,66,'#B9C7BD',1.5);
+    l(12,66,188,66,'#B9C7BD',1.5); l(12,28,188,28,'#B9C7BD',1.5); l(12,104,188,104,'#B9C7BD',1.5);
     var j = o.joueur, a = o.adversaire;
     s.push('<circle cx="'+j[0]+'" cy="'+j[1]+'" r="8" fill="'+INK+'"/>'); txt(j[0], j[1]+20, 'joueur');
     if (a) { s.push('<circle cx="'+a[0]+'" cy="'+a[1]+'" r="8" fill="#9AA59E"/>'); txt(a[0], a[1]+20, 'adversaire'); }
@@ -765,12 +782,13 @@ function dessin(o){
     if (o.adversaire) { var ax = o.adversaire; s.push('<circle cx="'+ax+'" cy="82" r="5" fill="#9AA59E"/>'); l(ax,87,ax,108,'#9AA59E',3); pl((ax-6)+',123 '+ax+',108 '+(ax+6)+',123','#9AA59E',3); txt(ax-2,72,'adversaire','end'); }
     if (o.trajet) s.push('<path d="'+o.trajet+'" fill="none" stroke="#A9B44A" stroke-width="2" stroke-dasharray="4 4"/>');
     if (o.rebond) { var r = o.rebond; l(r-6,124,r-10,118,'#A9B44A',2); l(r+6,124,r+10,118,'#A9B44A',2); txt(r,114,'rebond'); }
+    var debut = s.length;
     if (o.face) {
       // joueur de face
       s.push('<circle cx="'+x+'" cy="40" r="8" fill="none" stroke="'+INK+'" stroke-width="3.5"/>');
       l(x,48,x,88); l(x-15,56,x+15,56);
       pl((x-15)+',56 '+(x-19)+',84'); pl((x+15)+',56 '+(x+19)+',84');
-      raquette(x+19,84,x+26,100,5,8,-20);
+      raquette(x+19,84,x+26,100);
       pl((x-13)+',122 '+x+',88 '+(x+13)+',122');
     } else {
       s.push('<circle cx="'+x+'" cy="40" r="8" fill="none" stroke="'+INK+'" stroke-width="3.5"/>');
@@ -791,19 +809,20 @@ function dessin(o){
       else pl(x+',56 '+(x+5)+',84');
       // bras de frappe et raquette
       var m = o.raquette;
-      if (m === 'arme')      { pl(x+',56 '+(x-13)+',48 '+(x-9)+',32'); raquette(x-9,32,x-19,56,5,8,20); }
-      else if (m === 'haut') { pl(x+',56 '+(x+11)+',20'); raquette(x+11,20,x+15,6,5,8,10); }
-      else if (m === 'derriere') { pl(x+',56 '+(x-12)+',22'); raquette(x-12,22,x-18,8,5,8,-15); }
-      else if (m === 'plie') { pl(x+',56 '+(x+15)+',60 '+(x+17)+',46'); raquette(x+17,46,x+20,34,5,8,10); }
-      else if (m === 'bas')  { pl(x+',56 '+(x+14)+',72 '+(x+22)+',82'); raquette(x+22,82,x+34,84,8,5,0); }
-      else if (m === 'fin')  { pl(x+',56 '+(x-6)+',76 '+(x-10)+',88'); raquette(x-10,88,x-18,100,5,8,30); }
+      if (m === 'arme')      { pl(x+',56 '+(x-13)+',48 '+(x-9)+',32'); raquette(x-9,32,x-19,56); }
+      else if (m === 'haut') { pl(x+',56 '+(x+11)+',20'); raquette(x+11,20,x+15,6); }
+      else if (m === 'derriere') { pl(x+',56 '+(x-12)+',22'); raquette(x-12,22,x-18,8); }
+      else if (m === 'plie') { pl(x+',56 '+(x+15)+',60 '+(x+17)+',46'); raquette(x+17,46,x+30,44); }
+      else if (m === 'bas')  { pl(x+',56 '+(x+14)+',72 '+(x+22)+',82'); raquette(x+22,82,x+34,84); }
+      else if (m === 'fin')  { pl(x+',56 '+(x-6)+',76 '+(x-10)+',88'); raquette(x-10,88,x-18,100); }
     }
+    if (o.saut) { var fig = s.splice(debut); s.push('<g transform="translate(0,-'+o.saut+')">' + fig.join('') + '</g>'); l(x-14,128,x-6,128,GRIS,2); l(x+6,128,x+14,128,GRIS,2); }
     if (o.regard) l(x+6,40,o.regard[0],o.regard[1],'#C2502F',1.8,' stroke-dasharray="3 4"');
     if (o.balle) balle(o.balle[0], o.balle[1]);
     (o.fleches || []).forEach(function(f){ fleche(f[0],f[1],f[2],f[3],f[4],f[5]); });
     (o.textes || []).forEach(function(t){ txt(t[0],t[1],t[2]); });
   }
-  return '<svg viewBox="0 -8 200 142" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">' +
+  return '<svg viewBox="0 -18 200 152" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">' +
     '<defs><marker id="pointe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#C2502F"/></marker></defs>' +
     s.join('') + '</svg>';
 }
