@@ -9,11 +9,14 @@ Projet de Corentin Bernier & Tom Agnan.
 - Hébergement : GitHub Pages, sur le compte GitHub de l'auteur. Le code appartient à ses auteurs
   et peut être déplacé chez n'importe quel autre hébergeur (Netlify, serveur de l'établissement…).
 
-## Ajouter vos photos dans les mini-jeux (onglet Exercices)
+## Les mini-jeux (onglet Exercices)
 
-1. Déposez la photo dans le dépôt (« Add file » → « Upload files »), par exemple `service-1.jpg`.
-2. Dans `index.html`, cherchez `ETAPES_SERVICE` (service) ou `SITUATIONS_SMASH` (smash)
-   et remplacez `photo: ''` par `photo: 'service-1.jpg'` sur la bonne ligne.
+- **Jeu 1 (service, 4 étapes)** : photos tirées de notre vidéo (`ETAPES_SERVICE` dans `index.html`).
+- **Jeu 2 (service, niveau expert)** : 8 étapes à remettre dans l'ordre avec la description seule, sans photo
+  ni titre (`ETAPES_SERVICE_EXPERT`).
+- **Jeu 3 (smash, efficace ou pas)** : chaque situation est illustrée par un dessin simple (SVG), parce que nous
+  n'avons pas filmé de gestes ratés. Les dessins sont décrits dans `SITUATIONS_SMASH` (champ `dessin`) et
+  tracés par la fonction `dessin()`.
 
 ## Vidéos et photos (dossier `media/`)
 
