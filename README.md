@@ -28,8 +28,9 @@ Projet de Corentin Bernier & Tom Agnan.
 - `smash-explication.mp4` (page Smash) : vidéo commentée par Tom (1 min 43, 7,3 Mo, portrait 720×960) :
   comment on arrive au smash, puis les pieds, le bras libre et le point de contact, avec ralentis et arrêts sur
   image. Sous-titres incrustés dans l'image, filtre pour corriger les plans à contre-jour.
-- `gestes.mp4` (accueil : un service puis un smash) : montée à partir de nos vidéos, coupée, ralenti ×2,5 sur
-  la frappe, sans son, H.264. Une image d'affiche `*-poster.jpg` s'affiche avant la lecture de chaque vidéo.
+- `gestes.mp4` (accueil, 9 s) : un point joué en continu : service de profil puis de dos (changement de caméra),
+  échange jusqu'à la balle haute, puis smash de Tom vu de près. Vitesse réelle, sans son, H.264.
+  Une image d'affiche `*-poster.jpg` s'affiche avant la lecture de chaque vidéo.
   (`smash.mp4` est l'ancienne vidéo du smash, sans son, qui n'est plus utilisée.)
 - `service-1-position.jpg` … `service-4-accompagnement.jpg` et `smash-1-placement.jpg` … `smash-4-transfert.jpg` :
   images fixes des étapes. Celles du service servent aussi au mini-jeu « remets les étapes dans l'ordre ».
