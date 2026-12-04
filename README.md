@@ -20,9 +20,9 @@ Projet de Corentin Bernier & Tom Agnan.
 
 ## Vidéos et photos (dossier `media/`)
 
-- Toutes les vidéos et images viennent de nos propres vidéos. Les vidéos des pages sont en paysage (1280×720) :
-  vidéo verticale au centre, fond flouté sur les côtés.
-- `service-explication.mp4` (page Service) : vidéo commentée par Corentin (2 min 23, 6,6 Mo), avec arrêts sur
+- Toutes les vidéos et images viennent de nos propres vidéos. Les trois vidéos du site ont le même format :
+  portrait 720×960, image pleine, sans bandes ni flou.
+- `service-explication.mp4` (page Service) : vidéo commentée par Corentin (2 min 23, 9,5 Mo), avec arrêts sur
   image et ralentis calés sur la voix. Sous-titres dans `service-explication.vtt` (désactivés par défaut,
   activables dans le lecteur).
 - `smash-explication.mp4` (page Smash) : vidéo commentée par Tom (1 min 43, 7,3 Mo, portrait 720×960) :
